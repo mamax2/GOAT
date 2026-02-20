@@ -23,6 +23,14 @@
         <ion-icon name="people-outline"></ion-icon>
         <ion-label>Match</ion-label>
       </ion-tab-button>
+
+      <ion-tab-button routerLink="/chat" routerDirection="root" class="chat-tab">
+        <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+        <ion-label>Chat</ion-label>
+        @if (!isOnChatRoute && unreadCount > 0) {
+          <ion-badge class="chat-unread-badge">{{ unreadCount > 99 ? '99+' : unreadCount }}</ion-badge>
+        }
+      </ion-tab-button>
     </ion-tab-bar>
   </ion-footer>
   }

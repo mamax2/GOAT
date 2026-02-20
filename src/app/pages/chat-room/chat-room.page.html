@@ -1,0 +1,47 @@
+<ion-header class="chat-room-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="back()" class="back-btn"> &#8592; </ion-button>
+    </ion-buttons>
+    <ion-title>{{ otherName() }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content #content fullscreen class="chat-room-content">
+  <div *ngIf="loading()" class="loading">Caricamento messaggi...</div>
+
+  <div *ngIf="!loading() && messages().length === 0" class="empty">
+    Nessun messaggio. Scrivi il primo!
+  </div>
+
+  <div class="messages">
+    <div
+      *ngFor="let msg of messages()"
+      class="bubble-wrap"
+      [class.mine]="isMine(msg)"
+    >
+      <div class="bubble">
+        <p class="text">{{ msg.text }}</p>
+        <span class="time">{{ formatTime(msg.created_at) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-bar">
+    <span class="attach-btn" title="Allega">&#43;</span>
+    <ion-input
+      [(ngModel)]="inputText"
+      placeholder="Scrivi un messaggio"
+      (keydown.enter)="$event.preventDefault(); send()"
+      [disabled]="sending()"
+      enterkeyhint="send"
+    ></ion-input>
+    <ion-button
+      class="send-btn"
+      (click)="send()"
+      [disabled]="!inputText.trim() || sending()"
+    >
+      <span class="send-arrow">&#9654;</span>
+    </ion-button>
+  </div>
+</ion-content>

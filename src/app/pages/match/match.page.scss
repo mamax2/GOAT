@@ -142,11 +142,32 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
 
     .info {
+      flex: 1;
+      min-width: 0;
       color: var(--ion-color-danger, #e64b3b);
       font-weight: 600;
       font-size: 0.85rem;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chat-btn {
+      --background: #5a7fa6;
+      --color: white;
+      ion-icon {
+        margin-right: 4px;
+        vertical-align: middle;
+        font-size: 1rem;
+      }
     }
 
     .proponiti {

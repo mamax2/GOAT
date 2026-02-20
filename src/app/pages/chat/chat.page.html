@@ -1,0 +1,52 @@
+<ion-header class="hero-header">
+  <div class="hero mustard-gradient">
+    <h1>Chat</h1>
+
+    <a (click)="goToProfile()">
+      <img src="assets/images/goat_logo.png" alt="GOAT" class="hero-logo" />
+    </a>
+  </div>
+</ion-header>
+
+<ion-content fullscreen class="chat-list-content">
+  <div *ngIf="loading" class="loading">Caricamento...</div>
+
+  <div *ngIf="!loading && conversations.length === 0" class="empty">
+    <p>Nessuna conversazione.</p>
+    <p class="hint">Apri una chat da un match confermato nella scheda Match.</p>
+  </div>
+
+  <div
+    *ngFor="let c of conversations"
+    class="conversation-row"
+    (click)="openConversation(c)"
+  >
+    <div class="avatar-wrap">
+      <img
+        *ngIf="c.other_user.avatar_url"
+        [src]="c.other_user.avatar_url"
+        [alt]="c.other_user.name"
+        class="avatar"
+      />
+      <div *ngIf="!c.other_user.avatar_url" class="avatar placeholder">
+        {{ (c.other_user.name || '').charAt(0) || '?' }}
+      </div>
+      <span *ngIf="c.unread_count > 0" class="unread-badge">{{
+        c.unread_count > 99 ? '99+' : c.unread_count
+      }}</span>
+    </div>
+    <div class="body">
+      <div class="top">
+        <span class="name">{{ c.other_user.name }}</span>
+        <span class="time">{{ formatTime(c.last_message?.created_at) }}</span>
+      </div>
+      <div class="preview" *ngIf="c.last_message">
+        {{ c.last_message.is_mine ? 'Tu: ' : '' }}{{ c.last_message.text }}
+      </div>
+      <div class="preview context" *ngIf="c.announcement_title">
+        {{ c.announcement_title }}
+      </div>
+    </div>
+    <span class="arrow">›</span>
+  </div>
+</ion-content>

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { MatchService, Match } from 'src/app/core/services/match-service';
+import { ChatService } from 'src/app/core/services/chat-service';
 
 @Component({
   selector: 'app-match',
@@ -14,6 +15,7 @@ import { MatchService, Match } from 'src/app/core/services/match-service';
 export class MatchPage implements OnInit {
   private router = inject(Router);
   private service = inject(MatchService);
+  private chatService = inject(ChatService);
 
   activeTab: 'pending' | 'confirmed' = 'pending';
 
@@ -59,5 +61,15 @@ export class MatchPage implements OnInit {
       : status === 'confirmed'
       ? 'CONFERMATO'
       : 'RIFIUTATO';
+  }
+
+  openChat(m: Match) {
+    this.chatService.getOrCreateConversation(m.match_id).subscribe({
+      next: (id) => {
+        if (id != null) this.router.navigate(['/chat', id]);
+        else alert('Impossibile aprire la chat.');
+      },
+      error: () => alert('Errore apertura chat.'),
+    });
   }
 }

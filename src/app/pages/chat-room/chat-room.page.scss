@@ -1,0 +1,177 @@
+@use "mixins" as *;
+
+.chat-room-header {
+  ion-toolbar {
+    --background: #{mustard(500)};
+    --color: #{$ink};
+    --border-width: 0;
+    --min-height: 56px;
+    box-shadow: 0 1px 3px rgba-(#231916, 0.12);
+  }
+
+  ion-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .back-btn {
+    --color: #{$ink};
+    --background: transparent;
+    --background-hover: rgba-(#231916, 0.08);
+    --background-activated: rgba-(#231916, 0.12);
+    --padding-start: 12px;
+    --padding-end: 16px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1.4rem;
+  }
+}
+
+.chat-room-content {
+  --background: #{mustard(100)};
+  --padding-bottom: 72px;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' fill='%23ffe89a' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+.loading,
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: #{$ink};
+  opacity: 0.7;
+  font-size: 0.95rem;
+}
+
+.messages {
+  padding: 8px 8px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bubble-wrap {
+  display: flex;
+  align-items: flex-end;
+
+  &:not(.mine) {
+    justify-content: flex-start;
+
+    .bubble {
+      background: #{$shell};
+      color: #{$ink};
+      border: 1px solid $clay;
+      border-radius: 8px;
+      border-top-left-radius: 2px;
+      margin-right: 20%;
+      margin-left: 0;
+      box-shadow: 0 1px 0.5px rgba-(#231916, 0.06);
+    }
+
+    .time {
+      color: rgba-(#231916, 0.6);
+    }
+  }
+
+  &.mine {
+    justify-content: flex-end;
+
+    .bubble {
+      background: #{mustard(400)};
+      color: #{$ink};
+      border: none;
+      border-radius: 8px;
+      border-top-right-radius: 2px;
+      margin-left: 20%;
+      margin-right: 0;
+      box-shadow: 0 1px 0.5px rgba-(mustard(700), 0.3);
+    }
+
+    .time {
+      color: rgba-(#231916, 0.65);
+    }
+  }
+}
+
+.bubble {
+  max-width: 75%;
+  min-width: 60px;
+  padding: 8px 12px 6px;
+  position: relative;
+}
+
+.bubble .text {
+  margin: 0 0 2px 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.bubble .time {
+  font-size: 0.6875rem;
+  display: block;
+  text-align: right;
+  margin-top: 2px;
+}
+
+.input-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 6px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  background: #{mustard(100)};
+  border-top: 1px solid $clay;
+
+  .attach-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #{mustard(700)};
+    font-weight: 300;
+    flex-shrink: 0;
+  }
+
+  ion-input {
+    flex: 1;
+    --background: #{$shell};
+    --color: #{$ink};
+    --placeholder-color: #{mustard(800)};
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --padding-top: 10px;
+    --padding-bottom: 10px;
+    border-radius: 24px;
+    --border-radius: 24px;
+    font-size: 0.9375rem;
+    border: 1px solid $clay;
+    box-shadow: 0 1px 2px rgba-(#231916, 0.04);
+  }
+
+  .send-btn {
+    --background: #{mustard(600)};
+    --color: #{$ink};
+    --border-radius: 50%;
+    --padding-start: 0;
+    --padding-end: 0;
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+    margin: 0;
+    flex-shrink: 0;
+
+    .send-arrow {
+      font-size: 1.5rem;
+      font-weight: bold;
+      line-height: 1;
+      color: #{$ink};
+    }
+  }
+}

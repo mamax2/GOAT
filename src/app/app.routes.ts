@@ -55,6 +55,22 @@ export const routes: Routes = [
       import('./pages/match/match.page').then((m) => m.MatchPage),
   },
   {
+    path: 'chat',
+    canActivate: [
+      () => import('./core/guards/auth.guard').then((g) => g.canActivateAuth),
+    ],
+    loadComponent: () =>
+      import('./pages/chat/chat.page').then((m) => m.ChatPage),
+  },
+  {
+    path: 'chat/:id',
+    canActivate: [
+      () => import('./core/guards/auth.guard').then((g) => g.canActivateAuth),
+    ],
+    loadComponent: () =>
+      import('./pages/chat-room/chat-room.page').then((m) => m.ChatRoomPage),
+  },
+  {
     path: 'edit-announcement/:id',
     loadComponent: () =>
       import('./pages/edit-announcement/edit-announcement.page').then(

@@ -53,24 +53,36 @@
     <div class="card-footer">
       <div class="info">{{ m.credits }} GOAT Coins</div>
 
-      <ion-button
-        size="small"
-        class="proponiti"
-        *ngIf="m.match_status === 'pending'"
-        (click)="showCode(m)"
-      >
-        Convalida
-      </ion-button>
+      <div class="actions">
+        <ion-button
+          size="small"
+          class="proponiti"
+          *ngIf="m.match_status === 'pending'"
+          (click)="showCode(m)"
+        >
+          Convalida
+        </ion-button>
 
-      <ion-button
-        size="small"
-        class="proponiti"
-        color="success"
-        *ngIf="m.match_status === 'confirmed'"
-        disabled="true"
-      >
-        Confermato
-      </ion-button>
+        <ion-button
+          size="small"
+          class="proponiti"
+          color="success"
+          *ngIf="m.match_status === 'confirmed'"
+          disabled="true"
+        >
+          Confermato
+        </ion-button>
+
+        <ion-button
+          size="small"
+          class="chat-btn"
+          *ngIf="m.match_status === 'confirmed'"
+          (click)="openChat(m)"
+        >
+          <ion-icon name="chatbubble-outline"></ion-icon>
+          Chat
+        </ion-button>
+      </div>
     </div>
   </div>
 </ion-content>
