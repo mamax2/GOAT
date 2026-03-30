@@ -2,43 +2,51 @@
   <div class="hero mustard-gradient">
     <h1>Wallet</h1>
 
-    <a (click)="goToProfile()">
-      <img src="assets/images/goat_logo.png" alt="GOAT" class="hero-logo" />
-    </a>
+    <app-hero-profile-link></app-hero-profile-link>
   </div>
 </ion-header>
-<ion-content fullscreen class="wallet-content">
-  <!-- CARD CREDITI -->
-  <div class="credit-card">
-    <div class="credit-info">
-      <div class="label"><strong>GOAT Coins</strong> disponibili:</div>
-      <div class="amount">{{ credits | number }}</div>
+
+<ion-content class="ion-padding page wallet-content">
+  <div class="balance-card">
+    <div class="balance-card__top">
+      <div class="balance-card__icon-wrap" aria-hidden="true">
+        <ion-icon name="wallet-outline"></ion-icon>
+      </div>
+      <div class="balance-card__text">
+        <p class="balance-card__eyebrow">Il tuo saldo</p>
+        <p class="balance-card__label">
+          <strong>GOAT Coins</strong> disponibili
+        </p>
+        <p class="balance-card__amount">{{ credits | number }}</p>
+      </div>
     </div>
-    <ion-button class="movements-btn" (click)="openMovements()">
+    <ion-button class="balance-card__cta" expand="block" (click)="openMovements()">
       Movimenti
     </ion-button>
-
-    <app-wallet-movements
-      [open]="movementsOpen"
-      [movements]="movements"
-      (close)="movementsOpen = false"
-    ></app-wallet-movements>
   </div>
 
-  <!-- SEZIONE COUPON -->
-  <div class="coupons-header">
-    <h2>Coupons</h2>
-  </div>
+  <app-wallet-movements
+    [open]="movementsOpen"
+    [movements]="movements"
+    (close)="movementsOpen = false"
+  ></app-wallet-movements>
 
-  <!-- LISTA COUPON -->
+  <section class="coupons-section" aria-labelledby="wallet-coupons-title">
+    <p class="section-eyebrow">Premi</p>
+    <h2 id="wallet-coupons-title" class="section-title">Coupons</h2>
+    <p class="section-hint">Riscatta con i tuoi GOAT Coins</p>
+  </section>
+
   <div class="coupon-card" *ngFor="let coupon of coupons">
     <div class="coupon-main">
       <h3>{{ coupon.title }}</h3>
-      <p>{{ coupon.subtitle }}</p>
+      <p class="coupon-sub">{{ coupon.subtitle }}</p>
     </div>
 
     <div class="coupon-footer">
-      <span class="price">{{ coupon.cost }} GOAT Coins</span>
+      <span class="price"
+        ><span class="price__value">{{ coupon.cost }}</span> coins</span
+      >
 
       <button
         class="goat-btn-outline redeem-btn"

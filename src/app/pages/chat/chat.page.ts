@@ -4,11 +4,12 @@ import { IonicModule } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { ChatService } from 'src/app/core/services/chat-service';
 import type { ChatConversation } from 'src/app/core/models/chat.model';
+import { HeroProfileLinkComponent } from 'src/app/components/hero-profile-link/hero-profile-link.component';
 
 @Component({
   selector: 'app-chat',
   standalone: true,
-  imports: [IonicModule, CommonModule],
+  imports: [IonicModule, CommonModule, HeroProfileLinkComponent],
   templateUrl: './chat.page.html',
   styleUrls: ['./chat.page.scss'],
 })
@@ -45,10 +46,6 @@ export class ChatPage implements OnInit {
 
   openConversation(c: ChatConversation) {
     this.router.navigate(['/chat', c.conversation_id]);
-  }
-
-  goToProfile() {
-    this.router.navigateByUrl('/profile');
   }
 
   formatTime(iso?: string | null): string {

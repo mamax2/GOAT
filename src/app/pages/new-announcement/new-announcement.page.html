@@ -110,6 +110,66 @@
       ></ion-datetime>
     </ion-item>
 
+    <!-- DISPONIBILITÀ SU DATE FISSE -->
+    <ion-item lines="none">
+      <ion-label>
+        <h3>Disponibilità (date e orari)</h3>
+        <p class="avail-hint">
+          Aggiungi uno o più giorni specifici del calendario con fascia oraria (non si
+          ripetono automaticamente).
+        </p>
+      </ion-label>
+    </ion-item>
+
+    <div class="avail-slots" *ngFor="let slot of availabilities; let i = index">
+      <ion-item>
+        <ion-label position="stacked">Data</ion-label>
+        <ion-datetime
+          presentation="date"
+          [(ngModel)]="slot.date"
+          [name]="'avail_date_' + i"
+        ></ion-datetime>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Inizio</ion-label>
+        <ion-input
+          type="time"
+          [(ngModel)]="slot.start_time"
+          [name]="'start_' + i"
+        ></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Fine</ion-label>
+        <ion-input
+          type="time"
+          [(ngModel)]="slot.end_time"
+          [name]="'end_' + i"
+        ></ion-input>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-button
+          fill="clear"
+          color="danger"
+          size="small"
+          type="button"
+          (click)="removeAvailabilitySlot(i)"
+        >
+          Rimuovi fascia
+        </ion-button>
+      </ion-item>
+    </div>
+
+    <ion-item lines="none">
+      <ion-button
+        expand="block"
+        fill="outline"
+        type="button"
+        (click)="addAvailabilitySlot()"
+      >
+        + Aggiungi fascia oraria
+      </ion-button>
+    </ion-item>
+
     <!-- LAST MINUTE -->
     <ion-item>
       <ion-label>Scade oggi</ion-label>

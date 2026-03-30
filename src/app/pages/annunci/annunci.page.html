@@ -2,13 +2,11 @@
   <div class="hero mustard-gradient">
     <h1>Annunci</h1>
 
-    <a (click)="goToProfile()">
-      <img src="assets/images/goat_logo.png" alt="GOAT" class="hero-logo" />
-    </a>
+    <app-hero-profile-link></app-hero-profile-link>
   </div>
 </ion-header>
 
-<ion-content fullscreen class="annunci-content">
+<ion-content class="ion-padding page annunci-content">
   <!-- TOGGLE HEADER -->
   <div class="tabs-header">
     <button
@@ -28,61 +26,150 @@
     </button>
   </div>
 
-  <button
-    class="goat-btn-outline"
-    (click)="goToAnnouncement()"
-    style="margin: 20px 0"
-  >
-    Pubblica nuovo annuncio
-  </button>
+  <div class="annunci-publish-wrap">
+    <button
+      class="goat-btn-outline annunci-publish-btn"
+      (click)="goToAnnouncement()"
+    >
+      Pubblica nuovo annuncio
+    </button>
+  </div>
 
-  <!-- CARD ANNUNCIO -->
-  <div class="request-card" *ngFor="let annuncio of annunci">
-    <!-- HEADER -->
-    <div class="card-header">
-      <h2>{{ annuncio.title }}</h2>
-    </div>
-
-    <!-- META -->
-    <div class="card-meta">{{ annuncio.subtitle }}</div>
-
-    <!-- DESCRIPTION -->
-    <div class="card-desc">{{ annuncio.description }}</div>
-
-    <div class="divider"></div>
-
-    <!-- FOOTER -->
-    <div class="card-footer">
-      <div class="info">
-        {{ annuncio.duration_hours }}h – {{ annuncio.remaining_spots }} posti –
-        {{ annuncio.credits }} GOAT Coins
+  <div class="card-list">
+    <div
+      class="request-card"
+      *ngFor="let annuncio of annunci"
+      (click)="openDetail(annuncio)"
+    >
+      <div class="card-header">
+        <h2>{{ annuncio.title }}</h2>
       </div>
 
-      <div class="actions">
-        <ion-button
-          *ngIf="activeTab === 'pubblicati'"
-          color="danger"
-          (click)="delete(annuncio.id)"
-        >
-          Elimina
-        </ion-button>
+      <div class="card-meta">{{ annuncio.subtitle }}</div>
 
-        <ion-button
-          *ngIf="activeTab === 'pubblicati'"
-          color="warning"
-          (click)="edit(annuncio.id)"
-        >
-          Modifica
-        </ion-button>
+      <div class="card-desc">{{ annuncio.description }}</div>
 
-        <ion-button
-          *ngIf="activeTab === 'seguiti'"
-          color="danger"
-          (click)="leave(annuncio.id)"
-        >
-          Ritirati
-        </ion-button>
+      <div class="divider"></div>
+
+      <div class="card-footer" (click)="$event.stopPropagation()">
+        <div class="info">
+          {{ annuncio.duration_hours }}h – {{ annuncio.remaining_spots }} posti
+          – {{ annuncio.credits }} credits
+        </div>
+
+        <div class="actions">
+          <ion-button
+            *ngIf="activeTab === 'pubblicati'"
+            class="annunci-action-btn"
+            size="small"
+            fill="outline"
+            color="danger"
+            (click)="delete(annuncio.id)"
+          >
+            Elimina
+          </ion-button>
+
+          <ion-button
+            *ngIf="activeTab === 'pubblicati'"
+            class="annunci-action-btn annunci-action-btn--primary"
+            size="small"
+            fill="solid"
+            (click)="edit(annuncio.id)"
+          >
+            Modifica
+          </ion-button>
+
+          <ion-button
+            *ngIf="activeTab === 'seguiti'"
+            class="annunci-action-btn"
+            size="small"
+            fill="outline"
+            color="danger"
+            (click)="leave(annuncio.id)"
+          >
+            Ritirati
+          </ion-button>
+        </div>
       </div>
     </div>
   </div>
+
+  <ion-modal
+    cssClass="announcement-detail-modal"
+    [isOpen]="detailOpen"
+    [breakpoints]="[0, 0.5, 0.92]"
+    [initialBreakpoint]="0.5"
+    [handle]="true"
+    (didDismiss)="closeDetail()"
+  >
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Dettaglio annuncio</ion-title>
+          <ion-buttons slot="end">
+            <ion-button fill="clear" (click)="closeDetail()">Chiudi</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding detail-modal">
+        <div *ngIf="detailLoading" class="detail-loading">Caricamento…</div>
+
+        <ng-container *ngIf="!detailLoading && detail">
+          <div class="detail-hero">
+            <h2 class="detail-title">{{ detail.title }}</h2>
+            <p class="detail-sub" *ngIf="detail.subtitle">
+              {{ detail.subtitle }}
+            </p>
+          </div>
+          <p class="detail-desc">{{ detail.description }}</p>
+
+          <div class="detail-meta-chips">
+            <span class="meta-chip"
+              ><span class="meta-chip-dot" aria-hidden="true"></span>{{
+              detail.duration_hours }} h</span
+            >
+            <span class="meta-chip"
+              ><span class="meta-chip-dot" aria-hidden="true"></span>{{
+              detail.remaining_spots }} / {{ detail.total_spots }} posti</span
+            >
+            <span class="meta-chip"
+              ><span class="meta-chip-dot" aria-hidden="true"></span>{{
+              detail.credits }} GOAT Coins</span
+            >
+          </div>
+
+          <div
+            class="detail-block"
+            *ngIf="detail.event_date || detail.event_time"
+          >
+            <strong>Data / ora evento</strong>
+            <p>
+              {{ detail.event_date || '—' }}
+              <span *ngIf="detail.event_time"> · {{ detail.event_time }}</span>
+            </p>
+          </div>
+
+          <div
+            class="detail-block"
+            *ngIf="detail.availabilities && detail.availabilities.length > 0"
+          >
+            <strong>Disponibilità (date)</strong>
+            <ul class="avail-list">
+              <li *ngFor="let s of detail.availabilities">
+                {{ formatAvailabilityDate(s.date) }}: {{
+                s.start_time.substring(0, 5) }} – {{ s.end_time.substring(0, 5)
+                }}
+              </li>
+            </ul>
+          </div>
+          <p
+            class="hint"
+            *ngIf="!detail.availabilities?.length && !detailLoading"
+          >
+            Nessuna disponibilità aggiuntiva su date indicate.
+          </p>
+        </ng-container>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

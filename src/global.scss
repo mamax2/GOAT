@@ -102,10 +102,22 @@
   --shadow-strong: 0 16px 40px rgba(35, 25, 22, 0.13);
 
   /* Typography */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Inter", "Satoshi",
-    Roboto, "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Inter", "Satoshi", Roboto,
+    "Helvetica Neue", Arial, "Segoe UI", sans-serif;
   --font-weight-heading: 700;
   --font-weight-body: 450;
+}
+
+@import "./theme/announcement-ui.scss";
+@import "./theme/profile-page.scss";
+
+ion-app:has(ion-footer.bottom-nav) ion-content {
+  --padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 16px);
+}
+
+ion-modal.announcement-detail-modal ion-content.detail-modal {
+  --padding-bottom: 16px;
 }
 
 /* ---------- Resets ---------- */
@@ -232,7 +244,9 @@ ion-chip.chip-mustard {
   );
   color: var(--mustard-contrast);
   box-shadow: 0 12px 26px rgba(211, 154, 0, 0.28);
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
 
   &::part(native) {
     background: transparent;
@@ -270,7 +284,9 @@ ion-chip.chip-mustard-outline {
   color: var(--mustard-700);
   border: 2px solid var(--mustard-700);
   box-shadow: 0 10px 22px rgba(195, 139, 0, 0.12);
-  transition: transform 0.15s ease, box-shadow 0.2s ease,
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
     background-color 0.2s ease;
 
   &::part(native) {
@@ -318,7 +334,9 @@ ion-chip.chip-mustard-outline {
   );
   color: var(--mustard-contrast);
   box-shadow: 0 12px 24px rgba(211, 154, 0, 0.28);
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
     transform: translateY(-2px);
@@ -342,7 +360,9 @@ ion-chip.chip-mustard-outline {
   border: 2px solid var(--mustard-700);
   background: transparent;
   color: var(--mustard-700);
-  transition: background 0.2s ease, box-shadow 0.15s ease;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.15s ease;
 
   &:hover {
     background: rgba(195, 139, 0, 0.1);
@@ -400,7 +420,9 @@ ion-chip.chip-mustard-outline {
 .goat-acc-content {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s ease, padding 0.25s ease;
+  transition:
+    max-height 0.35s ease,
+    padding 0.25s ease;
   padding: 0 18px;
   opacity: 0;
 }

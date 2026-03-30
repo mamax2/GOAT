@@ -2,9 +2,7 @@
   <div class="hero mustard-gradient">
     <h1>Benvenut@ in <strong>GOAT</strong></h1>
 
-    <a (click)="goToProfile()">
-      <img src="assets/images/goat_logo.png" alt="GOAT" class="hero-logo" />
-    </a>
+    <app-hero-profile-link></app-hero-profile-link>
   </div>
 
   <div class="tabs">
@@ -44,6 +42,7 @@
       *ngFor="let a of announcements"
       class="request-card"
       [class.urgent]="isUrgent(a)"
+      (click)="openDetail(a)"
     >
       <!-- HEADER -->
       <div class="card-header">
@@ -60,7 +59,7 @@
       <div class="divider"></div>
 
       <!-- FOOTER -->
-      <div class="card-footer">
+      <div class="card-footer" (click)="$event.stopPropagation()">
         <div class="info">
           {{ a.duration_hours }}h – {{ a.remaining_spots }} posti – {{ a.credits
           }} credits
@@ -70,11 +69,84 @@
           class="proponiti"
           size="small"
           [disabled]="a.remaining_spots === 0"
-          (click)="onCtaClick(a)"
+          (click)="onCtaClick(a, $event)"
         >
           {{ a.cta_label }}
         </ion-button>
       </div>
     </div>
   </div>
+
+  <ion-modal
+    cssClass="announcement-detail-modal"
+    [isOpen]="detailOpen"
+    [breakpoints]="[0, 0.5, 0.92]"
+    [initialBreakpoint]="0.5"
+    [handle]="true"
+    (didDismiss)="closeDetail()"
+  >
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Dettaglio annuncio</ion-title>
+          <ion-buttons slot="end">
+            <ion-button fill="clear" (click)="closeDetail()">Chiudi</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding detail-modal">
+        <div *ngIf="detailLoading" class="detail-loading">Caricamento…</div>
+
+        <ng-container *ngIf="!detailLoading && detail">
+          <div class="detail-hero">
+            <h2 class="detail-title">{{ detail.title }}</h2>
+            <p class="detail-sub" *ngIf="detail.subtitle">{{ detail.subtitle }}</p>
+          </div>
+          <p class="detail-desc">{{ detail.description }}</p>
+
+          <div class="detail-meta-chips">
+            <span class="meta-chip"
+              ><span class="meta-chip-dot" aria-hidden="true"></span
+              >{{ detail.duration_hours }} h</span
+            >
+            <span class="meta-chip"
+              ><span class="meta-chip-dot" aria-hidden="true"></span
+              >{{ detail.remaining_spots }} / {{ detail.total_spots }} posti</span
+            >
+            <span class="meta-chip"
+              ><span class="meta-chip-dot" aria-hidden="true"></span
+              >{{ detail.credits }} GOAT Coins</span
+            >
+          </div>
+
+          <div class="detail-block" *ngIf="detail.event_date || detail.event_time">
+            <strong>Data / ora evento</strong>
+            <p>
+              {{ detail.event_date || '—' }}
+              <span *ngIf="detail.event_time"> · {{ detail.event_time }}</span>
+            </p>
+          </div>
+
+          <div
+            class="detail-block"
+            *ngIf="detail.availabilities && detail.availabilities.length > 0"
+          >
+            <strong>Disponibilità (date)</strong>
+            <ul class="avail-list">
+              <li *ngFor="let s of detail.availabilities">
+                {{ formatAvailabilityDate(s.date) }}:
+                {{ s.start_time.substring(0, 5) }} – {{ s.end_time.substring(0, 5) }}
+              </li>
+            </ul>
+          </div>
+          <p
+            class="hint"
+            *ngIf="!detail.availabilities?.length && !detailLoading"
+          >
+            Nessuna disponibilità aggiuntiva su date indicate.
+          </p>
+        </ng-container>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

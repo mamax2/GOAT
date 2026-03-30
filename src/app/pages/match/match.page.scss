@@ -1,7 +1,7 @@
-/* HEADER */
 .hero-header {
   background: transparent;
   box-shadow: none;
+
   .hero {
     display: flex;
     align-items: center;
@@ -27,158 +27,113 @@
   }
 }
 
-/* CONTENT */
-.match-content {
-  background: #f4f6f8;
-  padding: 16px;
-}
-
-.tabs {
+.match-tabs {
   display: flex;
-  gap: 10px;
-  padding: 0 16px 12px;
+  justify-content: space-around;
+  background: var(--ion-background-color);
+  padding-top: 10px;
+  border-bottom: 1px solid #ddd;
 
   .tab {
     flex: 1;
     text-align: center;
-    padding: 10px 0;
-    font-weight: 700;
+    padding: 6px 0 10px;
+    font-weight: 600;
     color: #777;
-    border-bottom: 3px solid transparent;
+    position: relative;
     cursor: pointer;
+  }
 
-    &.active {
-      color: #111;
-      border-bottom-color: #111;
-    }
+  .tab.active {
+    color: var(--ink);
+  }
+
+  .tab.active::after {
+    content: "";
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    bottom: 0;
+    height: 2px;
+    background: var(--ion-color-primary);
+  }
+}
+
+.match-content.page {
+  --background: var(--ion-background-color);
+}
+
+.card-list {
+  margin-top: 8px;
+  display: grid;
+  gap: 16px;
+}
+
+.match-card {
+  .card-footer .info {
+    color: var(--mustard-700);
   }
 }
 
 .status-badge {
-  font-size: 11px;
+  flex-shrink: 0;
+  font-size: 10px;
   font-weight: 800;
-  padding: 4px 10px;
+  letter-spacing: 0.04em;
+  padding: 5px 10px;
   border-radius: 999px;
   white-space: nowrap;
 
   &.pending {
-    background: #fff3cd;
-    color: #8a6d3b;
+    background: linear-gradient(135deg, var(--mustard-200) 0%, #fff9df 100%);
+    color: var(--mustard-700);
+    border: 1px solid rgba(195, 139, 0, 0.35);
   }
 
   &.confirmed {
-    background: #d4edda;
-    color: #155724;
+    background: linear-gradient(135deg, #d4edda 0%, #e8f5e9 100%);
+    color: #1e5c2e;
+    border: 1px solid rgba(77, 163, 127, 0.45);
   }
+}
+
+.match-chat-btn {
+  --border-radius: 999px;
+  --border-width: 1.5px;
+  --border-color: var(--mustard-700);
+  --color: var(--mustard-700);
+  --background: transparent;
+  --padding-start: 12px;
+  --padding-end: 14px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.02em;
+
+  ion-icon[slot="start"] {
+    font-size: 1.15rem;
+    margin-inline-end: 6px;
+    color: var(--mustard-700);
+  }
+}
+
+.match-confirmed-pill {
+  --border-radius: 999px;
+  --background: linear-gradient(135deg, #4da37f 0%, #69b596 100%);
+  --color: #fff;
+  --opacity: 1;
+  font-weight: 600;
+  text-transform: none;
 }
 
 .empty {
-  padding: 18px;
-  color: #777;
+  padding: 24px 16px;
+  color: var(--ink-2);
   text-align: center;
+  font-size: 0.95rem;
 }
 
 .loading {
-  padding: 18px;
-}
-
-/* CARD */
-.request-card {
-  border-radius: 18px;
-  padding: 16px 18px;
-  background: var(--surface, #fffdfa);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
-
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-
-    h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .status-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 10px;
-      white-space: nowrap;
-
-      &.pending {
-        background: #ffb703;
-        color: #000;
-      }
-
-      &.confirmed {
-        background: #2ecc71;
-        color: #fff;
-      }
-    }
-  }
-
-  .card-meta {
-    font-size: 0.8rem;
-    color: #777;
-    margin-bottom: 8px;
-  }
-
-  .card-desc {
-    font-size: 0.9rem;
-    color: #333;
-    margin-bottom: 8px;
-  }
-
-  .divider {
-    height: 1px;
-    background: rgba(0, 0, 0, 0.08);
-    margin-bottom: 8px;
-  }
-
-  .card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-
-    .info {
-      flex: 1;
-      min-width: 0;
-      color: var(--ion-color-danger, #e64b3b);
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chat-btn {
-      --background: #5a7fa6;
-      --color: white;
-      ion-icon {
-        margin-right: 4px;
-        vertical-align: middle;
-        font-size: 1rem;
-      }
-    }
-
-    .proponiti {
-      --border-radius: 999px;
-      --background: var(--ion-color-primary);
-      --color: white;
-      font-weight: 600;
-    }
-
-    .confirmed-btn {
-      --background: #2ecc71;
-    }
-  }
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-2);
 }

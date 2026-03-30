@@ -2,12 +2,10 @@
   <div class="hero mustard-gradient">
     <h1>Match</h1>
 
-    <a (click)="goToProfile()">
-      <img src="assets/images/goat_logo.png" alt="GOAT" class="hero-logo" />
-    </a>
+    <app-hero-profile-link></app-hero-profile-link>
   </div>
 
-  <div class="tabs">
+  <div class="tabs match-tabs">
     <div
       class="tab"
       [class.active]="activeTab === 'pending'"
@@ -25,63 +23,65 @@
   </div>
 </ion-header>
 
-<ion-content fullscreen class="match-content">
+<ion-content class="ion-padding page match-content">
   <div *ngIf="loading" class="loading">Caricamento...</div>
 
   <div *ngIf="!loading && filtered.length === 0" class="empty">
     Nessun match in questa sezione.
   </div>
 
-  <div class="request-card" *ngFor="let m of filtered">
-    <div class="card-header">
-      <h2>{{ m.title }}</h2>
+  <div class="card-list">
+    <div class="request-card match-card" *ngFor="let m of filtered">
+      <div class="card-header">
+        <h2>{{ m.title }}</h2>
 
-      <span
-        class="status-badge"
-        [class.pending]="m.match_status === 'pending'"
-        [class.confirmed]="m.match_status === 'confirmed'"
-      >
-        {{ badgeLabel(m.match_status) }}
-      </span>
-    </div>
-
-    <div class="card-meta">{{ m.subtitle }}</div>
-    <div class="card-desc">{{ m.description }}</div>
-
-    <div class="divider"></div>
-
-    <div class="card-footer">
-      <div class="info">{{ m.credits }} GOAT Coins</div>
-
-      <div class="actions">
-        <ion-button
-          size="small"
-          class="proponiti"
-          *ngIf="m.match_status === 'pending'"
-          (click)="showCode(m)"
+        <span
+          class="status-badge"
+          [class.pending]="m.match_status === 'pending'"
+          [class.confirmed]="m.match_status === 'confirmed'"
         >
-          Convalida
-        </ion-button>
+          {{ badgeLabel(m.match_status) }}
+        </span>
+      </div>
 
-        <ion-button
-          size="small"
-          class="proponiti"
-          color="success"
-          *ngIf="m.match_status === 'confirmed'"
-          disabled="true"
-        >
-          Confermato
-        </ion-button>
+      <div class="card-meta">{{ m.subtitle }}</div>
+      <div class="card-desc">{{ m.description }}</div>
 
-        <ion-button
-          size="small"
-          class="chat-btn"
-          *ngIf="m.match_status === 'confirmed'"
-          (click)="openChat(m)"
-        >
-          <ion-icon name="chatbubble-outline"></ion-icon>
-          Chat
-        </ion-button>
+      <div class="divider"></div>
+
+      <div class="card-footer" (click)="$event.stopPropagation()">
+        <div class="info">{{ m.credits }} GOAT Coins</div>
+
+        <div class="actions">
+          <ion-button
+            size="small"
+            class="proponiti"
+            *ngIf="m.match_status === 'pending'"
+            (click)="showCode(m)"
+          >
+            Convalida
+          </ion-button>
+
+          <ion-button
+            size="small"
+            fill="outline"
+            class="match-chat-btn"
+            *ngIf="m.match_status === 'pending'"
+            (click)="openChat(m)"
+          >
+            <ion-icon name="chatbubble-outline" slot="start"></ion-icon>
+            Chat
+          </ion-button>
+
+          <ion-button
+            size="small"
+            class="match-confirmed-pill"
+            *ngIf="m.match_status === 'confirmed'"
+            disabled="true"
+          >
+            Confermato
+          </ion-button>
+        </div>
       </div>
     </div>
   </div>

@@ -1,7 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonicModule } from '@ionic/angular';
-import { Router } from '@angular/router';
+import { IonicModule, ViewWillEnter } from '@ionic/angular';
 
 import { AuthService, AuthUser } from 'src/app/core/services/auth-service';
 import {
@@ -9,6 +8,7 @@ import {
   WalletMovement,
 } from 'src/app/core/services/wallet-service';
 import { WalletMovementsComponent } from 'src/app/components/wallet-movements/wallet-movements.component';
+import { HeroProfileLinkComponent } from 'src/app/components/hero-profile-link/hero-profile-link.component';
 
 interface Coupon {
   id: number;
@@ -20,13 +20,16 @@ interface Coupon {
 @Component({
   selector: 'app-wallet',
   standalone: true,
-  imports: [IonicModule, CommonModule, WalletMovementsComponent],
+  imports: [
+    IonicModule,
+    CommonModule,
+    WalletMovementsComponent,
+    HeroProfileLinkComponent,
+  ],
   templateUrl: './wallet.page.html',
   styleUrls: ['./wallet.page.scss'],
 })
-export class WalletPage implements OnInit {
-  private router = inject(Router);
-
+export class WalletPage implements OnInit, ViewWillEnter {
   credits = 0;
   user?: AuthUser;
 
@@ -64,7 +67,7 @@ export class WalletPage implements OnInit {
 
   constructor(
     private auth: AuthService,
-    private walletService: WalletService
+    private walletService: WalletService,
   ) {}
 
   ngOnInit() {
@@ -72,14 +75,31 @@ export class WalletPage implements OnInit {
       if (!user) return;
 
       this.user = user;
-      this.credits = user.goat_coins;
+      this.credits = user.goat_coins ?? 0;
 
       await this.loadRedeemedState();
     });
 
     if (!this.auth.currentUser) {
-      this.auth.me();
+      this.auth.me().catch(() => {});
     }
+  }
+
+  async ionViewWillEnter() {
+    const local = this.auth.currentUser;
+    if (local) {
+      this.user = local;
+      this.credits = local.goat_coins ?? 0;
+    }
+    try {
+      await this.auth.me();
+      const u = this.auth.currentUser;
+      if (u) {
+        this.user = u;
+        this.credits = u.goat_coins ?? 0;
+        await this.loadRedeemedState();
+      }
+    } catch {}
   }
 
   private async loadRedeemedState() {
@@ -89,10 +109,6 @@ export class WalletPage implements OnInit {
     } catch {
       console.warn('Impossibile caricare stato wallet');
     }
-  }
-
-  goToProfile() {
-    this.router.navigateByUrl('/profile');
   }
 
   async openMovements() {

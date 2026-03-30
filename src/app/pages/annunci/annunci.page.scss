@@ -26,9 +26,23 @@
   }
 }
 
-.annunci-content {
-  background: #f4f6f8;
-  padding: 16px;
+.annunci-content.page {
+  --background: var(--ion-background-color);
+}
+
+.annunci-publish-wrap {
+  margin: 8px 0 12px;
+}
+
+.annunci-publish-btn {
+  width: 100%;
+  margin: 0;
+}
+
+.card-list {
+  margin-top: 4px;
+  display: grid;
+  gap: 16px;
 }
 
 .tabs-header {
@@ -48,8 +62,8 @@
     cursor: pointer;
 
     &.active {
-      color: #000;
-      border-bottom: 3px solid #000;
+      color: var(--ink);
+      border-bottom: 3px solid var(--mustard-700);
     }
   }
 }
@@ -60,62 +74,3 @@
   margin-bottom: 16px;
 }
 
-.request-card {
-  border-radius: 18px;
-  padding: 16px 18px;
-  background: var(--surface, #fffdfa);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
-  margin-bottom: 16px;
-
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-
-    h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin: 0;
-    }
-  }
-
-  .card-meta {
-    font-size: 0.8rem;
-    color: #777;
-    margin-bottom: 8px;
-  }
-
-  .card-desc {
-    font-size: 0.9rem;
-    color: #333;
-    margin-bottom: 8px;
-  }
-
-  .divider {
-    height: 1px;
-    background: rgba(0, 0, 0, 0.08);
-    margin-bottom: 8px;
-  }
-
-  .card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    .info {
-      color: var(--ion-color-danger, #e64b3b);
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-
-    .actions {
-      display: flex;
-      gap: 6px;
-
-      ion-button {
-        --border-radius: 999px;
-      }
-    }
-  }
-}

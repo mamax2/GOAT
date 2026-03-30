@@ -12,13 +12,13 @@ export class AnnouncementsService {
   constructor(private http: HttpClient) {}
 
   getAnnouncements(
-    tab: 'richiesta' | 'offerta' | 'lastminute'
+    tab: 'richiesta' | 'offerta' | 'lastminute',
   ): Observable<{ success: boolean; data: Announcement[] }> {
     const params = new HttpParams().set('type', tab);
 
     return this.http.get<{ success: boolean; data: Announcement[] }>(
       `${this.baseUrl}announcements.php`,
-      { params, withCredentials: true }
+      { params, withCredentials: true },
     );
   }
 
@@ -32,28 +32,28 @@ export class AnnouncementsService {
     return this.http.post<{ success: boolean }>(
       `${this.baseUrl}join_announcement.php`,
       { announcement_id: announcementId },
-      { withCredentials: true }
+      { withCredentials: true },
     );
   }
 
   getPublished() {
     return this.http.get<{ data: any[] }>(
       `${this.baseUrl}my_announcements.php`,
-      { withCredentials: true }
+      { withCredentials: true },
     );
   }
 
   getFollowed() {
     return this.http.get<{ data: any[] }>(
       `${this.baseUrl}followed_announcements.php`,
-      { withCredentials: true }
+      { withCredentials: true },
     );
   }
 
   getAnnouncement(id: number) {
     return this.http.get<{ data: Announcement }>(
       `${this.baseUrl}get_announcement.php?id=${id}`,
-      { withCredentials: true }
+      { withCredentials: true },
     );
   }
 
@@ -67,7 +67,7 @@ export class AnnouncementsService {
     return this.http.post<{ success: boolean }>(
       `${this.baseUrl}delete_announcement.php`,
       { id },
-      { withCredentials: true }
+      { withCredentials: true },
     );
   }
 
@@ -75,7 +75,7 @@ export class AnnouncementsService {
     return this.http.post<{ success: boolean }>(
       `${this.baseUrl}leave_announcement.php`,
       { announcement_id: id },
-      { withCredentials: true }
+      { withCredentials: true },
     );
   }
 }

@@ -9,6 +9,13 @@ import {
   walletOutline,
   documentOutline,
   peopleOutline,
+  chatbubbleEllipsesOutline,
+  chatbubbleOutline,
+  arrowBackOutline,
+  chevronDownOutline,
+  schoolOutline,
+  bookOutline,
+  closeOutline,
 } from 'ionicons/icons';
 
 import { AppComponent } from './app/app.component';
@@ -16,7 +23,19 @@ import { routes } from './app/app.routes';
 import { authInterceptor } from './app/core/interceptors/auth.interceptor';
 
 // Register commonly used icons (tab bar + cards) so IonIcon can resolve them
-addIcons({ homeOutline, walletOutline, documentOutline, peopleOutline });
+addIcons({
+  homeOutline,
+  walletOutline,
+  documentOutline,
+  peopleOutline,
+  chatbubbleEllipsesOutline,
+  chatbubbleOutline,
+  arrowBackOutline,
+  chevronDownOutline,
+  schoolOutline,
+  bookOutline,
+  closeOutline,
+});
 
 bootstrapApplication(AppComponent, {
   providers: [

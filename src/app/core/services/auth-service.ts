@@ -34,15 +34,15 @@ export class AuthService {
   async signup(
     name: string,
     email: string,
-    password: string
+    password: string,
   ): Promise<{ message: string }> {
     try {
       return await firstValueFrom(
         this.http.post<{ message: string }>(
           `${this.base}/signup.php`,
           { name: name.trim(), email: email.trim().toLowerCase(), password },
-          { withCredentials: true }
-        )
+          { withCredentials: true },
+        ),
       );
     } catch (err) {
       throw this.normalizeError(err);
@@ -51,15 +51,15 @@ export class AuthService {
 
   async login(
     email: string,
-    password: string
+    password: string,
   ): Promise<{ message: string; user: AuthUser }> {
     try {
       const res = await firstValueFrom(
         this.http.post<{ message: string; user: AuthUser }>(
           `${this.base}/login.php`,
           { email: email.trim().toLowerCase(), password },
-          { withCredentials: true }
-        )
+          { withCredentials: true },
+        ),
       );
 
       this.userSubject.next(res.user);
@@ -75,14 +75,17 @@ export class AuthService {
       const res = await firstValueFrom(
         this.http.get<{ user: AuthUser }>(`${this.base}/me.php`, {
           withCredentials: true,
-        })
+        }),
       );
 
       this.userSubject.next(res.user);
 
       return res;
     } catch (err) {
-      this.userSubject.next(null);
+      const http = err as HttpErrorResponse;
+      if (http.status === 401) {
+        this.userSubject.next(null);
+      }
       throw this.normalizeError(err);
     }
   }
@@ -93,25 +96,24 @@ export class AuthService {
         this.http.post(
           `${this.base}/logout.php`,
           {},
-          { withCredentials: true, responseType: 'text' as const }
-        )
+          { withCredentials: true, responseType: 'text' as const },
+        ),
       );
     } finally {
       this.userSubject.next(null);
     }
   }
 
-  //profilo
   async updateProfile(
-    data: Partial<AuthUser>
+    data: Partial<AuthUser>,
   ): Promise<{ success: boolean; message: string }> {
     try {
       const res = await firstValueFrom(
         this.http.post<{ success: boolean; message: string }>(
           `${this.base}/update_profile.php`,
           data,
-          { withCredentials: true }
-        )
+          { withCredentials: true },
+        ),
       );
 
       const current = this.userSubject.value;
@@ -125,7 +127,6 @@ export class AuthService {
     }
   }
 
-  //user
   get currentUser(): AuthUser | null {
     return this.userSubject.value;
   }

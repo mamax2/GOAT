@@ -1,3 +1,10 @@
+export interface AnnouncementAvailability {
+  id?: number;
+  date: string;
+  start_time: string;
+  end_time: string;
+}
+
 export interface Announcement {
   id: number;
   type: 'richiesta' | 'offerta';
@@ -16,4 +23,5 @@ export interface Announcement {
   cta_action?: string | null;
   priority?: number;
   created_at?: string;
+  availabilities?: AnnouncementAvailability[];
 }

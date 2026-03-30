@@ -19,6 +19,7 @@ import {
 
 import { Router } from '@angular/router';
 import { AnnouncementsService } from 'src/app/core/services/announcements-service';
+import type { AnnouncementAvailability } from 'src/app/core/models/announcement.model';
 
 @Component({
   standalone: true,
@@ -60,6 +61,8 @@ export class NewAnnouncementPage {
     is_lastminute: false,
   };
 
+  availabilities: AnnouncementAvailability[] = [];
+
   loading = false;
   error = '';
   success = false;
@@ -78,9 +81,35 @@ export class NewAnnouncementPage {
       event_time: null,
       is_lastminute: false,
     };
+    this.availabilities = [];
 
     this.error = '';
     // this.success = false;
+  }
+
+  private normalizeTime(t: string): string {
+    if (!t) return '09:00:00';
+    const s = t.includes('T') ? t.split('T')[1]?.substring(0, 8) : t;
+    if (s && s.length === 5) return `${s}:00`;
+    return s || '09:00:00';
+  }
+
+  private normalizeDate(d: string | null | undefined): string | null {
+    if (!d) return null;
+    return d.includes('T') ? d.split('T')[0] : d.substring(0, 10);
+  }
+
+  addAvailabilitySlot() {
+    const today = new Date().toISOString().split('T')[0];
+    this.availabilities.push({
+      date: today,
+      start_time: '09:00',
+      end_time: '10:00',
+    });
+  }
+
+  removeAvailabilitySlot(index: number) {
+    this.availabilities.splice(index, 1);
   }
 
   submit() {
@@ -95,6 +124,18 @@ export class NewAnnouncementPage {
       event_time: this.form.event_time
         ? this.form.event_time.split('T')[1]?.substring(0, 8)
         : null,
+      availabilities: this.availabilities
+        .map((a) => ({
+          date: this.normalizeDate(a.date),
+          start_time: this.normalizeTime(a.start_time),
+          end_time: this.normalizeTime(a.end_time),
+        }))
+        .filter(
+          (
+            row,
+          ): row is { date: string; start_time: string; end_time: string } =>
+            row.date != null && row.date.length === 10,
+        ),
     };
 
     this.service.createAnnouncement(payload).subscribe({

@@ -1,134 +1,231 @@
 <ion-header class="hero-header">
-  <div class="hero mustard-gradient hero-profile">
-    <a class="back-btn" (click)="goToHome()">&#8592;</a>
-    <h1 class="hero-title">Profilo <strong>GOAT</strong></h1>
+  <div class="hero mustard-gradient profile-hero-row">
+    <button
+      type="button"
+      class="profile-back-btn"
+      (click)="goToHome()"
+      aria-label="Torna alla home"
+    >
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </button>
+    <h1 class="profile-hero-title">Profilo</h1>
+    <div class="profile-header-spacer" aria-hidden="true"></div>
   </div>
 </ion-header>
 
-<ion-content class="ion-padding page">
-  <div class="profile-wrapper loaded">
-    <!-- CARD UTENTE -->
-    <ion-card class="profile-card profile-main-card fade-in-up delay-1">
-      <div class="user-block">
-        <div class="avatar-wrapper">
-          <div class="avatar-border"></div>
-          <ion-avatar class="avatar-img">
-            <img src="{{avatarUrl}}" alt="Avatar" />
-          </ion-avatar>
+<ion-content class="ion-padding page profile-page">
+  <div class="profile-body">
+    <section class="profile-card profile-card--identity">
+      <div class="profile-avatar-block">
+        @if (avatarUrl && !avatarFailed) {
+        <img
+          class="profile-avatar-img"
+          [src]="avatarUrl"
+          [alt]="userName || 'Avatar'"
+          (error)="onAvatarError()"
+        />
+        } @else {
+        <span class="profile-avatar-initials">{{ initials }}</span>
+        }
+      </div>
+
+      <h2 class="profile-title">{{ userName }}</h2>
+      <p class="profile-role-line">{{ userRole }}</p>
+
+      <dl class="profile-details">
+        <div class="profile-details__row">
+          <dt>Email</dt>
+          <dd>{{ userEmail || '—' }}</dd>
         </div>
+        <div class="profile-details__row">
+          <dt>Materia principale</dt>
+          <dd>{{ mainSubject }}</dd>
+        </div>
+        <div class="profile-details__row">
+          <dt>Livello</dt>
+          <dd>{{ level }} · {{ levelLabel }}</dd>
+        </div>
+        <div class="profile-details__row">
+          <dt>GOAT Coins</dt>
+          <dd class="profile-details__highlight">{{ goatCoins | number }}</dd>
+        </div>
+        @if (memberSinceLabel) {
+        <div class="profile-details__row">
+          <dt>Membro dal</dt>
+          <dd>{{ memberSinceLabel }}</dd>
+        </div>
+        }
+      </dl>
 
-        <div class="user-info">
-          <h2>{{ userName }}</h2>
-          <p class="role">{{ userRole }}</p>
+      <div class="profile-chips">
+        <span class="profile-chip">Liv. {{ level }}</span>
+        <span class="profile-chip">{{ mainSubject }}</span>
+      </div>
+    </section>
 
-          <div class="badge-level">
-            <span class="badge-dot"></span>
-            <span class="badge-text">{{ levelLabel }}</span>
+    <section class="profile-section">
+      <p class="profile-section__eyebrow">Attività</p>
+      <h3 class="profile-section__title">Le tue statistiche</h3>
+      <div class="profile-stats">
+        <div class="profile-stat">
+          <div class="profile-stat__icon-wrap">
+            <ion-icon name="wallet-outline" aria-hidden="true"></ion-icon>
           </div>
-
-          <div class="tag-row">
-            <ion-chip class="chip-mustard-outline" size="large">
-              <ion-label>Livello {{ level }}</ion-label>
-            </ion-chip>
-
-            <ion-chip class="chip-mustard-outline" size="large">
-              <ion-label>{{ mainSubject }}</ion-label>
-            </ion-chip>
+          <div class="profile-stat__value">{{ goatCoins | number }}</div>
+          <div class="profile-stat__label">GOAT Coins</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat__icon-wrap">
+            <ion-icon name="school-outline" aria-hidden="true"></ion-icon>
           </div>
+          <div class="profile-stat__value">{{ statTutorLessons }}</div>
+          <div class="profile-stat__label">Lezioni come tutor</div>
+        </div>
+        <div class="profile-stat">
+          <div class="profile-stat__icon-wrap">
+            <ion-icon name="book-outline" aria-hidden="true"></ion-icon>
+          </div>
+          <div class="profile-stat__value">{{ statStudentLessons }}</div>
+          <div class="profile-stat__label">Lezioni come studente</div>
         </div>
       </div>
-    </ion-card>
+    </section>
 
-    <!-- CARD STATISTICHE -->
-    <ion-card class="profile-card stats-card fade-in-up delay-2">
-      <h2 class="stats-title">Stats</h2>
+    <section class="profile-section">
+      <p class="profile-section__eyebrow">Cronologia</p>
+      <h3 class="profile-section__title">Storico attività</h3>
+      <p class="profile-section__sub">
+        Riscatti wallet, lezioni tenute come tutor e lezioni seguite come
+        studente
+      </p>
 
-      <ion-card-content>
-        <div class="stats-grid">
-          <div class="stat-box hover-pop">
-            <h4>{{ goatCoins }}</h4>
-            <p>GOAT Coins</p>
+      @if (activitiesLoading) {
+      <p class="profile-muted">Caricamento…</p>
+      } @else if (recentActivities.length === 0) {
+      <p class="profile-muted">Nessuna attività registrata al momento.</p>
+      } @else {
+      <ul class="profile-activity-list">
+        @for (a of recentActivities; track a.sortKey) {
+        <li class="profile-activity-row">
+          <div
+            class="profile-activity-row__icon"
+            [class.profile-activity-row__icon--lesson]="a.source === 'lesson'"
+          >
+            <ion-icon [name]="activityRowIcon(a)" aria-hidden="true"></ion-icon>
           </div>
-
-          <div class="stat-box hover-pop">
-            <h4>{{ lessonsAsTutor }}</h4>
-            <p>Lezioni da tutor</p>
+          <div class="profile-activity-row__main">
+            <span class="profile-activity-row__label"
+              >{{ activityTitle(a) }}</span
+            >
+            <span class="profile-activity-row__date"
+              >{{ formatActivityDate(a.at) }}</span
+            >
           </div>
+          <span
+            class="profile-activity-row__right"
+            [class.profile-activity-row__right--lesson]="a.source === 'lesson'"
+            >{{ a.rightBadge }}</span
+          >
+        </li>
+        }
+      </ul>
 
-          <div class="stat-box hover-pop">
-            <h4>{{ lessonsAsStudent }}</h4>
-            <p>Lezioni seguite</p>
-          </div>
-        </div>
-      </ion-card-content>
-    </ion-card>
+      @if (olderActivities.length > 0) {
+      <button
+        type="button"
+        class="goat-btn-outline profile-see-all"
+        (click)="openHistoryModal()"
+      >
+        Vedi altre {{ olderActivities.length }} attività
+      </button>
+      } }
+    </section>
 
-    <!-- CARD GOAT COINS + BONUS -->
-    <ion-card class="profile-card fade-in-up delay-3">
-      <ion-card-header>
-        <h2 class="stats-title">GOAT Coins & Bonus</h2>
-      </ion-card-header>
-
-      <ion-card-content>
-        <!-- ACCORDION 1 -->
-        <div class="goat-accordion">
-          <div class="goat-acc-header" (click)="acc1 = !acc1">
-            <span>Dettaglio GOAT Coins</span>
-            <span class="chevron" [class.open]="acc1">⌄</span>
-          </div>
-
-          <div class="goat-acc-content" [class.open]="acc1">
-            <ul class="list">
-              <li>Saldo attuale: <strong>{{ goatCoins }}</strong></li>
-              <li>Prossimo livello: <strong>{{ nextLevel }}</strong></li>
-              <li>
-                Conversioni disponibili:
-                <ul>
-                  <li>1h ripetizione personale</li>
-                  <li>1h corso creativo</li>
-                  <li>Buoni sconto partner</li>
-                </ul>
-              </li>
-            </ul>
-
-            <button class="goat-btn">Converti i GOAT Coins</button>
-          </div>
-        </div>
-
-        <!-- ACCORDION 2 -->
-        <div class="goat-accordion">
-          <div class="goat-acc-header" (click)="acc2 = !acc2">
-            <span>Storico attività</span>
-            <span class="chevron" [class.open]="acc2">⌄</span>
-          </div>
-
-          <div class="goat-acc-content" [class.open]="acc2">
-            <p class="small-title">Ultime attività</p>
-            <ul class="list">
-              <li>+5 coins • Tutor Matematica</li>
-              <li>+3 coins • Aiuto compiti ITA</li>
-              <li>-4 coins • Corso “Fumetto base”</li>
-            </ul>
-          </div>
-        </div>
-      </ion-card-content>
-    </ion-card>
-
-    <!-- CARD IMPOSTAZIONI -->
-    <ion-card class="profile-card fade-in-up delay-4">
-      <ion-card-header>
-        <h2 class="stats-title">Impostazioni profilo</h2>
-      </ion-card-header>
-      <ion-card-content>
-        <div class="actions">
-          <button class="goat-btn-outline" (click)="editProfile()">
-            Modifica profilo
-          </button>
-          <button class="goat-btn-clear danger" (click)="doLogout()">
-            Esci dall’account
-          </button>
-        </div>
-      </ion-card-content>
-    </ion-card>
+    <section class="profile-section profile-section--last">
+      <p class="profile-section__eyebrow">Account</p>
+      <h3 class="profile-section__title">Impostazioni</h3>
+      <div class="profile-actions">
+        <button
+          type="button"
+          class="goat-btn-outline profile-actions__btn"
+          (click)="editProfile()"
+        >
+          Modifica profilo
+        </button>
+        <button
+          type="button"
+          class="goat-btn-clear danger profile-actions__btn"
+          (click)="doLogout()"
+        >
+          Esci dall’account
+        </button>
+      </div>
+    </section>
   </div>
+
+  <ion-modal
+    [isOpen]="historyOpen"
+    [breakpoints]="[0, 0.92]"
+    [initialBreakpoint]="0.92"
+    [handle]="true"
+    cssClass="profile-history-modal"
+    (didDismiss)="historyOpen = false"
+  >
+    <ng-template>
+      <ion-header class="profile-history-modal__header">
+        <ion-toolbar class="profile-history-modal__toolbar">
+          <div class="profile-history-modal__hero">
+            <div class="profile-history-modal__hero-text">
+              <span class="profile-history-modal__eyebrow">Storico</span>
+              <h2 class="profile-history-modal__title">Tutte le attività</h2>
+              <p class="profile-history-modal__subtitle">
+                {{ allActivitiesSorted.length }} {{ allActivitiesSorted.length
+                === 1 ? 'evento' : 'eventi' }}
+              </p>
+            </div>
+            <button
+              type="button"
+              class="profile-history-modal__close"
+              (click)="closeHistoryModal()"
+              aria-label="Chiudi"
+            >
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+          </div>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="profile-history-modal__scroll" [fullscreen]="true">
+        <div class="profile-history-modal__body">
+          <ul class="profile-history-modal__list">
+            @for (a of allActivitiesSorted; track a.sortKey) {
+            <li class="profile-history-card">
+              <div
+                class="profile-history-card__icon"
+                [class.profile-history-card__icon--lesson]="a.source === 'lesson'"
+              >
+                <ion-icon
+                  [name]="activityRowIcon(a)"
+                  aria-hidden="true"
+                ></ion-icon>
+              </div>
+              <div class="profile-history-card__main">
+                <span class="profile-history-card__label"
+                  >{{ activityTitle(a) }}</span
+                >
+                <span class="profile-history-card__date"
+                  >{{ formatActivityDate(a.at) }}</span
+                >
+              </div>
+              <span
+                class="profile-history-card__badge"
+                [class.profile-history-card__badge--lesson]="a.source === 'lesson'"
+                >{{ a.rightBadge }}</span
+              >
+            </li>
+            }
+          </ul>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

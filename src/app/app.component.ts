@@ -45,23 +45,24 @@ export class AppComponent {
   showFooter = true;
   isOnChatRoute = false;
   unreadCount = 0;
+  activePath = '';
 
   private hiddenRoutes = ['/login', '/signup'];
 
   constructor(
     private router: Router,
     private chatService: ChatService,
-    private authService: AuthService
+    private authService: AuthService,
   ) {
     this.authService.me().catch(() => {});
     this.chatService.totalUnread$.subscribe((n) => (this.unreadCount = n));
 
     const updateFromUrl = (url: string) => {
       const path = url.split('?')[0];
+      this.activePath = path;
       const isChatRoom = path.startsWith('/chat/') && path.length > 6;
       this.isOnChatRoute = path === '/chat' || path.startsWith('/chat/');
-      this.showFooter =
-        !this.hiddenRoutes.includes(path) && !isChatRoom;
+      this.showFooter = !this.hiddenRoutes.includes(path) && !isChatRoom;
 
       if (this.isOnChatRoute) {
         this.chatService.setViewingChat(true);
@@ -78,5 +79,13 @@ export class AppComponent {
       });
 
     updateFromUrl(this.router.url);
+  }
+
+  isTabActive(routePath: string): boolean {
+    const p = this.activePath.split('?')[0];
+    if (routePath === '/chat') {
+      return p === '/chat' || p.startsWith('/chat/');
+    }
+    return p === routePath;
   }
 }

@@ -81,76 +81,7 @@
 .card-list {
   margin-top: 8px;
   display: grid;
-  gap: 14px;
-}
-
-.request-card {
-  border-radius: 18px;
-  padding: 16px 18px;
-  background: var(--surface, #fffdfa);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
-
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-    h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin: 0;
-    }
-    .urgent-badge {
-      background: #ff4d4f;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 10px;
-      margin-left: 8px;
-      white-space: nowrap;
-    }
-  }
-
-  .card-meta {
-    font-size: 0.8rem;
-    color: #777;
-    margin-bottom: 8px;
-  }
-
-  .card-desc {
-    font-size: 0.9rem;
-    color: #333;
-    margin-bottom: 8px;
-  }
-
-  .divider {
-    height: 1px;
-    background: rgba(0, 0, 0, 0.08);
-    margin-bottom: 8px;
-  }
-
-  .card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    .info {
-      color: var(--ion-color-danger, #e64b3b);
-      font-weight: 600;
-      font-size: 0.85rem;
-    }
-    .proponiti {
-      --border-radius: 999px;
-      --background: var(--ion-color-primary);
-      --color: white;
-      font-weight: 600;
-    }
-  }
-}
-
-.request-card.urgent {
-  border-left: 4px solid #ff4d4f;
-  background: #fff7f7;
+  gap: 16px;
 }
 
 .goat-btn-outline {

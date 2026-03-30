@@ -2,9 +2,7 @@
   <div class="hero mustard-gradient">
     <h1>Chat</h1>
 
-    <a (click)="goToProfile()">
-      <img src="assets/images/goat_logo.png" alt="GOAT" class="hero-logo" />
-    </a>
+    <app-hero-profile-link></app-hero-profile-link>
   </div>
 </ion-header>
 
@@ -13,7 +11,7 @@
 
   <div *ngIf="!loading && conversations.length === 0" class="empty">
     <p>Nessuna conversazione.</p>
-    <p class="hint">Apri una chat da un match confermato nella scheda Match.</p>
+    <p class="hint">Apri una chat da un match in attesa nella scheda Match.</p>
   </div>
 
   <div

@@ -53,6 +53,9 @@ export class LoginPage {
     this.loading.set(true);
     try {
       await this.auth.login(this.email.trim().toLowerCase(), this.pass);
+      try {
+        await this.auth.me();
+      } catch {}
 
       await this.router.navigateByUrl('/home');
     } catch (err: any) {

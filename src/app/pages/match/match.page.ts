@@ -4,11 +4,12 @@ import { IonicModule } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { MatchService, Match } from 'src/app/core/services/match-service';
 import { ChatService } from 'src/app/core/services/chat-service';
+import { HeroProfileLinkComponent } from 'src/app/components/hero-profile-link/hero-profile-link.component';
 
 @Component({
   selector: 'app-match',
   standalone: true,
-  imports: [IonicModule, CommonModule],
+  imports: [IonicModule, CommonModule, HeroProfileLinkComponent],
   templateUrl: './match.page.html',
   styleUrls: ['./match.page.scss'],
 })
@@ -41,10 +42,6 @@ export class MatchPage implements OnInit {
         this.loading = false;
       },
     });
-  }
-
-  goToProfile() {
-    this.router.navigateByUrl('/profile');
   }
 
   showCode(match: Match) {

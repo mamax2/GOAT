@@ -10,7 +10,7 @@ ion-header {
 
   ion-tab-button {
     --color: #999;
-    --color-selected: #ef4f4f;
+    --color-selected: var(--ion-color-primary, #e1ad01);
 
     ion-icon {
       font-size: 20px;

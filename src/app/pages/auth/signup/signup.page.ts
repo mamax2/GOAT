@@ -55,6 +55,9 @@ export class SignupPage {
     try {
       await this.auth.signup(name, email, pass);
       await this.auth.login(email, pass);
+      try {
+        await this.auth.me();
+      } catch {}
       await this.router.navigateByUrl('/home', { replaceUrl: true });
     } catch (e: any) {
       console.log('Signup error:', e);

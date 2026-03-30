@@ -1,0 +1,22 @@
+.hero-profile-link {
+  display: block;
+  flex-shrink: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-profile-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 4px 14px rgba(35, 25, 22, 0.15);
+}
+
+.hero-profile-img--logo {
+  object-fit: contain;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.25);
+}
