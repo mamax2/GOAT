@@ -196,9 +196,47 @@
       </ion-header>
       <ion-content class="profile-history-modal__scroll" [fullscreen]="true">
         <div class="profile-history-modal__body">
+          <div class="profile-history-modal__summary">
+            <div class="profile-history-modal__summary-card">
+              <span class="profile-history-modal__summary-label">Wallet</span>
+              <strong class="profile-history-modal__summary-value"
+                >{{ walletActivityCount }}</strong
+              >
+            </div>
+            <div class="profile-history-modal__summary-card">
+              <span class="profile-history-modal__summary-label">Lezioni</span>
+              <strong class="profile-history-modal__summary-value"
+                >{{ lessonActivityCount }}</strong
+              >
+            </div>
+            <div class="profile-history-modal__summary-card">
+              <span class="profile-history-modal__summary-label">Più recente</span>
+              <strong class="profile-history-modal__summary-value">
+                @if (allActivitiesSorted.length > 0) {
+                {{ formatActivityDate(allActivitiesSorted[0].at) }}
+                } @else { Nessuna }
+              </strong>
+            </div>
+          </div>
+
+          @if (allActivitiesSorted.length === 0) {
+          <div class="profile-history-modal__empty">
+            <div class="profile-history-modal__empty-icon">
+              <ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>
+            </div>
+            <h3 class="profile-history-modal__empty-title">
+              Nessuna attività da mostrare
+            </h3>
+            <p class="profile-history-modal__empty-copy">
+              Quando inizierai a riscattare premi o completare lezioni, lo
+              storico comparirà qui.
+            </p>
+          </div>
+          } @else {
           <ul class="profile-history-modal__list">
             @for (a of allActivitiesSorted; track a.sortKey) {
             <li class="profile-history-card">
+              <div class="profile-history-card__rail" aria-hidden="true"></div>
               <div
                 class="profile-history-card__icon"
                 [class.profile-history-card__icon--lesson]="a.source === 'lesson'"
@@ -209,21 +247,24 @@
                 ></ion-icon>
               </div>
               <div class="profile-history-card__main">
+                <div class="profile-history-card__topline">
+                  <span
+                    class="profile-history-card__badge"
+                    [class.profile-history-card__badge--lesson]="a.source === 'lesson'"
+                    >{{ a.rightBadge }}</span
+                  >
+                  <span class="profile-history-card__date"
+                    >{{ formatActivityDate(a.at) }}</span
+                  >
+                </div>
                 <span class="profile-history-card__label"
                   >{{ activityTitle(a) }}</span
                 >
-                <span class="profile-history-card__date"
-                  >{{ formatActivityDate(a.at) }}</span
-                >
               </div>
-              <span
-                class="profile-history-card__badge"
-                [class.profile-history-card__badge--lesson]="a.source === 'lesson'"
-                >{{ a.rightBadge }}</span
-              >
             </li>
             }
           </ul>
+          }
         </div>
       </ion-content>
     </ng-template>

@@ -190,4 +190,16 @@ export class ChatRoomPage implements OnInit, OnDestroy {
     const c = this.conversation();
     return c?.other_user?.name ?? 'Chat';
   }
+
+  otherInitials(): string {
+    const value = this.otherName().trim();
+    if (!value || value === 'Chat') return 'C';
+
+    const parts = value.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+    }
+
+    return value.slice(0, 2).toUpperCase();
+  }
 }

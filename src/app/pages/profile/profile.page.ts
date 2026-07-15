@@ -83,6 +83,16 @@ export class ProfilePage implements OnInit {
     return this.activities;
   }
 
+  get walletActivityCount(): number {
+    return this.activities.filter((activity) => activity.source === 'wallet')
+      .length;
+  }
+
+  get lessonActivityCount(): number {
+    return this.activities.filter((activity) => activity.source === 'lesson')
+      .length;
+  }
+
   get initials(): string {
     const n = this.userName.trim();
     if (!n) return '?';

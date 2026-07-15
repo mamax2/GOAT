@@ -36,6 +36,22 @@ export class ProfileEditPage {
   main_subject = '';
   avatar_url = '';
 
+  get initials(): string {
+    const value = this.name.trim();
+    if (!value) return '?';
+
+    const parts = value.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+    }
+
+    return value.slice(0, 2).toUpperCase();
+  }
+
+  get avatarPreview(): string {
+    return this.avatar_url.trim();
+  }
+
   async ngOnInit() {
     const res = await this.auth.me();
     this.user = res.user;

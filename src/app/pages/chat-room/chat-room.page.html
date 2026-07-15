@@ -1,41 +1,66 @@
 <ion-header class="chat-room-header">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-button (click)="back()" class="back-btn"> &#8592; </ion-button>
-    </ion-buttons>
-    <ion-title>{{ otherName() }}</ion-title>
+  <ion-toolbar class="chat-room-toolbar">
+    <div class="chat-room-topbar">
+      <button type="button" class="chat-room-back-btn" (click)="back()">
+        &#8592;
+      </button>
+
+      <div class="chat-room-identity">
+        <div class="chat-room-avatar">{{ otherInitials() }}</div>
+        <div class="chat-room-identity__copy">
+          <h1 class="chat-room-title">{{ otherName() }}</h1>
+        </div>
+      </div>
+    </div>
   </ion-toolbar>
 </ion-header>
 
 <ion-content #content fullscreen class="chat-room-content">
-  <div *ngIf="loading()" class="loading">Caricamento messaggi...</div>
+  <div class="chat-room-shell">
+    @if (conversation()?.announcement_title) {
+    <section class="chat-room-context-card">
+      <span class="chat-room-context-card__eyebrow">Contesto</span>
+      <p class="chat-room-context-card__title">
+        {{ conversation()?.announcement_title }}
+      </p>
+    </section>
+    }
 
-  <div *ngIf="!loading() && messages().length === 0" class="empty">
-    Nessun messaggio. Scrivi il primo!
-  </div>
+    <div *ngIf="loading()" class="loading">Caricamento messaggi...</div>
 
-  <div class="messages">
+    <div *ngIf="!loading() && messages().length === 0" class="empty">
+      <div class="empty-icon">✦</div>
+      <p class="empty-title">Nessun messaggio ancora</p>
+      <p class="empty-copy">Scrivi il primo messaggio per iniziare la chat.</p>
+    </div>
+
     <div
-      *ngFor="let msg of messages()"
-      class="bubble-wrap"
-      [class.mine]="isMine(msg)"
+      class="messages"
+      [class.messages--empty]="!loading() && messages().length === 0"
     >
-      <div class="bubble">
-        <p class="text">{{ msg.text }}</p>
-        <span class="time">{{ formatTime(msg.created_at) }}</span>
+      <div
+        *ngFor="let msg of messages()"
+        class="bubble-wrap"
+        [class.mine]="isMine(msg)"
+      >
+        <div class="bubble">
+          <p class="text">{{ msg.text }}</p>
+          <span class="time">{{ formatTime(msg.created_at) }}</span>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="input-bar">
-    <span class="attach-btn" title="Allega">&#43;</span>
-    <ion-input
-      [(ngModel)]="inputText"
-      placeholder="Scrivi un messaggio"
-      (keydown.enter)="$event.preventDefault(); send()"
-      [disabled]="sending()"
-      enterkeyhint="send"
-    ></ion-input>
+    <div class="input-bar__field">
+      <ion-input
+        [(ngModel)]="inputText"
+        placeholder="Scrivi un messaggio"
+        (keydown.enter)="$event.preventDefault(); send()"
+        [disabled]="sending()"
+        enterkeyhint="send"
+      ></ion-input>
+    </div>
     <ion-button
       class="send-btn"
       (click)="send()"

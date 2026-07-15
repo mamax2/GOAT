@@ -1,29 +1,99 @@
 <ion-header class="hero-header">
-  <div class="hero mustard-gradient hero-profile">
-    <a class="back-btn" (click)="cancel()">&#8592;</a>
-    <h1 class="hero-title">Modifica profilo</h1>
+  <div class="hero mustard-gradient profile-edit-hero">
+    <button
+      type="button"
+      class="profile-edit-back-btn"
+      (click)="cancel()"
+      aria-label="Torna al profilo"
+    >
+      &#8592;
+    </button>
+    <h1 class="profile-edit-hero-title">Modifica profilo</h1>
+    <div class="profile-edit-hero-spacer" aria-hidden="true"></div>
   </div>
 </ion-header>
 
-<ion-content class="ion-padding edit-page">
-  <div class="form-block">
-    <ion-list>
-      <ion-label position="stacked">Nome</ion-label>
-      <ion-input [(ngModel)]="name"></ion-input>
+<ion-content class="ion-padding profile-edit-page">
+  <div class="profile-edit-body">
+    <section class="profile-edit-card profile-edit-card--hero">
+      <div class="profile-edit-avatar-block">
+        @if (avatarPreview) {
+        <img
+          class="profile-edit-avatar-img"
+          [src]="avatarPreview"
+          [alt]="name || 'Avatar profilo'"
+        />
+        } @else {
+        <span class="profile-edit-avatar-fallback">{{ initials }}</span>
+        }
+      </div>
 
-      <ion-label position="stacked">Materia principale</ion-label>
-      <ion-input [(ngModel)]="main_subject"></ion-input>
+      <div class="profile-edit-intro">
+        <p class="profile-edit-eyebrow">Personalizzazione</p>
+        <h2 class="profile-edit-title">Aggiorna i dati visibili nel profilo</h2>
+        <p class="profile-edit-subtitle">
+          Mantieni nome, materia e immagine coerenti con il tuo profilo.
+        </p>
+      </div>
+    </section>
 
-      <ion-label position="stacked">Avatar URL</ion-label>
-      <ion-input [(ngModel)]="avatar_url"></ion-input>
-    </ion-list>
+    <section class="profile-edit-card">
+      <div class="profile-edit-field">
+        <ion-label class="profile-edit-label" position="stacked"
+          >Nome</ion-label
+        >
+        <ion-input
+          class="profile-edit-input"
+          fill="outline"
+          [(ngModel)]="name"
+          placeholder="Come vuoi comparire nel profilo"
+        ></ion-input>
+      </div>
 
-    <button expand="block" class="goat-btn-outline" (click)="save()">
-      Salva modifiche
-    </button>
+      <div class="profile-edit-field">
+        <ion-label class="profile-edit-label" position="stacked"
+          >Materia principale</ion-label
+        >
+        <ion-input
+          class="profile-edit-input"
+          fill="outline"
+          [(ngModel)]="main_subject"
+          placeholder="Es. Matematica, Fisica, Latino"
+        ></ion-input>
+      </div>
 
-    <button expand="block" class="goat-btn-clear danger" (click)="cancel()">
-      Annulla
-    </button>
+      <div class="profile-edit-field">
+        <ion-label class="profile-edit-label" position="stacked"
+          >Avatar URL</ion-label
+        >
+        <ion-input
+          class="profile-edit-input"
+          fill="outline"
+          [(ngModel)]="avatar_url"
+          placeholder="https://..."
+        ></ion-input>
+        <p class="profile-edit-hint">
+          Inserisci un link diretto a un’immagine quadrata o verticale.
+        </p>
+      </div>
+    </section>
+
+    <section class="profile-edit-card profile-edit-card--actions">
+      <button
+        type="button"
+        class="goat-btn profile-edit-save-btn"
+        (click)="save()"
+      >
+        Salva modifiche
+      </button>
+
+      <button
+        type="button"
+        class="goat-btn-clear danger profile-edit-cancel-btn"
+        (click)="cancel()"
+      >
+        Annulla
+      </button>
+    </section>
   </div>
 </ion-content>

@@ -110,7 +110,7 @@
 }
 
 @import "./theme/announcement-ui.scss";
-@import "./theme/profile-page.scss";
+@import "../src/app/pages/profile/profile-page.scss";
 
 ion-app:has(ion-footer.bottom-nav) ion-content {
   --padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 16px);
